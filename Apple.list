@@ -4,13 +4,17 @@
 # AI 来源：https://github.com/RocM301/Apple-Rule -> Apple-AI.list
 # 服务来源：https://github.com/blackmatrix7/ios_rule_script -> Apple.list
 HOST,api-siri-prod.apple.com,🍎 Apple 智能
+HOST,apple-carry-relay.cloudflare.com,🍎 Apple 智能
 HOST,bag.itunes.apple.com,🍎 Apple 智能
 HOST,guzzoni-apple-com.v.aaplimg.com,🍎 Apple 智能
 HOST,guzzoni.apple.com,🍎 Apple 智能
 HOST,mask-api.fe.apple-dns.net,🍎 Apple 智能
+HOST,mask-api.fe2.apple-dns.net,🍎 Apple 智能
 HOST,mask-api.icloud.com,🍎 Apple 智能
 HOST,mask-t.apple-dns.net,🍎 Apple 智能
 HOST,mask.apple-dns.net,🍎 Apple 智能
+HOST,metrics.icloud.com,🍎 Apple 智能
+HOST,probe.icloud.com,🍎 Apple 智能
 HOST,probe.siri.apple.com,🍎 Apple 智能
 HOST,seed-sequoia.siri.apple.com,🍎 Apple 智能
 HOST,seed-swallow.siri.apple.com,🍎 Apple 智能

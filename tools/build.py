@@ -79,6 +79,9 @@ CHINA_TRAFFIC = [
 ]
 
 # 上游两份清单都没有、但属于 Apple 智能链路的域名。
+# 2026-12 合并上游 RocM301/Apple-Rule 的新版清单 Apple AI-New（2026-11-14 更新）：
+#   apple-carry-relay.cloudflare.com / probe.icloud.com / metrics.icloud.com /
+#   mask-api.fe2.apple-dns.net 是新版新增的中继与探测域名，旧版 Apple-AI.list 没有。
 # 前 4 条来自 QuanX-v1.conf 的本地规则：改用远程单文件后，上游 Apple-AI.list
 # 没有覆盖它们，会掉进后面的 HOST-SUFFIX,apple.com / icloud.com 走直连。
 # 中间 6 条用来替代上游的 HOST-KEYWORD,siri：关键字规则遇到更具体的
@@ -103,6 +106,11 @@ EXTRA_AI = [
     ("HOST-SUFFIX", "gs-loc.apple.com"),
     ("HOST-SUFFIX", "configuration.apple.com"),
     ("HOST", "bag.itunes.apple.com"),
+    # ↓ 2026-12 从上游新版 Apple AI-New 吸收（旧版 Apple-AI.list 无）
+    ("HOST", "apple-carry-relay.cloudflare.com"),
+    ("HOST", "probe.icloud.com"),
+    ("HOST", "metrics.icloud.com"),
+    ("HOST", "mask-api.fe2.apple-dns.net"),
 ]
 
 # 上游 AI 清单里不可靠的规则：关键字匹配太宽，且优先级不稳定
