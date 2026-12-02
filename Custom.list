@@ -21,3 +21,54 @@ HOST-SUFFIX,openai.com,🤖 AI Platforms
 HOST-SUFFIX,oaistatic.com,🤖 AI Platforms
 HOST-SUFFIX,oaiusercontent.com,🤖 AI Platforms
 HOST-SUFFIX,copilot.microsoft.com,🤖 AI Platforms
+
+# ── AWAvenue 广告清单误伤的淘宝/闲鱼功能域名
+# AWAvenue 里 39 条阿里系规则与 China.list 冲突，其中这 6 条是功能性域名
+# （设备风控 SDK、百川 SDK、小程序容器、无线配置），拦了会让淘宝/闲鱼功能异常。
+# 本文件排在广告清单之前，命中即 DIRECT；纯追踪类（adash*、umeng*、beacon-api、
+# log.*）继续由 AWAvenue 拦截，不在此列。
+HOST-SUFFIX,amdcopen.m.taobao.com,DIRECT
+HOST-SUFFIX,audid-api.taobao.com,DIRECT
+HOST-SUFFIX,baichuan-sdk.alicdn.com,DIRECT
+HOST-SUFFIX,baichuan-sdk.taobao.com,DIRECT
+HOST-SUFFIX,hybrid.miniapp.taobao.com,DIRECT
+HOST-SUFFIX,wcp.taobao.com,DIRECT
+
+# ── 反劫持清单（blackmatrix7 Hijacking）误伤的正规厂商中国站
+# 该清单混了几十个「常被 ISP 劫持」的厂商站，但这些是官方/总代站点
+# （Corel、EDIUS、FL Studio、MindManager、Beyond Compare、Bartender、iMazing…），
+# 被 force-policy=🛑 广告拦截 一起 REJECT。本文件在配置里排在 Hijacking 之前，
+# 命中即 DIRECT，其余劫持垃圾站继续由 Hijacking 拦截。
+# 此处必须用 DIRECT（本清单无 force-policy，策略取第三列）。
+HOST-SUFFIX,ultraiso.net,DIRECT
+HOST-SUFFIX,coreldrawchina.com,DIRECT
+HOST-SUFFIX,huishenghuiying.com.cn,DIRECT
+HOST-SUFFIX,ediuschina.com,DIRECT
+HOST-SUFFIX,flstudiochina.com,DIRECT
+HOST-SUFFIX,guitarpro.cc,DIRECT
+HOST-SUFFIX,earmasterchina.cn,DIRECT
+HOST-SUFFIX,mathtype.cn,DIRECT
+HOST-SUFFIX,mindmanager.cn,DIRECT
+HOST-SUFFIX,mindmanager.cc,DIRECT
+HOST-SUFFIX,mindmapper.cc,DIRECT
+HOST-SUFFIX,imindmap.cc,DIRECT
+HOST-SUFFIX,zbrushcn.com,DIRECT
+HOST-SUFFIX,keyshot.cc,DIRECT
+HOST-SUFFIX,vegaschina.cn,DIRECT
+HOST-SUFFIX,ntfsformac.cc,DIRECT
+HOST-SUFFIX,ntfsformac.cn,DIRECT
+HOST-SUFFIX,betterzip.net,DIRECT
+HOST-SUFFIX,betterzipcn.com,DIRECT
+HOST-SUFFIX,beyondcompare.cc,DIRECT
+HOST-SUFFIX,bartender.cc,DIRECT
+HOST-SUFFIX,crossoverchina.com,DIRECT
+HOST-SUFFIX,anydeskchina.cn,DIRECT
+HOST-SUFFIX,imazingchina.com,DIRECT
+HOST-SUFFIX,folxchina.cn,DIRECT
+HOST-SUFFIX,iconworkshop.cn,DIRECT
+HOST-SUFFIX,nicelabel.cc,DIRECT
+HOST-SUFFIX,photozoomchina.com,DIRECT
+HOST-SUFFIX,overturechina.com,DIRECT
+HOST-SUFFIX,easyrecoverychina.com,DIRECT
+HOST-SUFFIX,codesoftchina.com,DIRECT
+HOST-SUFFIX,chemdraw.com.cn,DIRECT

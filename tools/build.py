@@ -108,6 +108,23 @@ EXTRA_AI = [
 # 上游 AI 清单里不可靠的规则：关键字匹配太宽，且优先级不稳定
 DROP_AI = {
     ("HOST-KEYWORD", "siri"),
+    # apps.mzstatic.com 是 App Store 图标/截图，不是 Apple 智能链路上游
+    # Apple-AI.list 把它列进了 AI 段，而 AI 段排在最前，会压过第 2 段的
+    # HOST-SUFFIX,mzstatic.com,DIRECT —— 结果 App Store 首屏走代理。
+    # 丢弃后自然落到第 2 段的 mzstatic.com 直连，与 QuanX 配置里
+    # 原先那条 host-suffix, apps.mzstatic.com, direct 本地修正等效，
+    # 但改在远程清单解决，QuanX 侧不再需要本地规则。
+    ("HOST-SUFFIX", "apps.mzstatic.com"),
+}
+
+# 服务段里要丢弃的规则：与其它远程清单同键冲突，留着结果不可预测。
+DROP_SVC = {
+    # 裸的 HOST-SUFFIX,akadns.net 与微软清单的同键规则（direct）撞车，
+    # 谁在前谁赢；且这条宽后缀会把非 Apple 的 Akamai 域名一起送去美国。
+    # 丢弃后：本文件里约 50 条精确 HOST,xxx.akadns.net 不受影响（精确匹配更具体），
+    # 其余 *.akadns.net 交给微软清单的 direct —— 正是 QuanX 配置里
+    # 原先 host-suffix, akadns.net, direct 那条本地修正想要的结果。
+    ("HOST-SUFFIX", "akadns.net"),
 }
 
 # 上游 Apple-AI.list 用 Clash 语法，这里统一转成 Quantumult X 的写法
@@ -178,6 +195,8 @@ def main():
     seen, service = set(), []
     for item in apple_rules:
         if item in taken or item in seen:
+            continue
+        if item in DROP_SVC:
             continue
         if item[0] in skip_types and covered(item[1], covered_by):
             continue
