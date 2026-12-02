@@ -1,8 +1,8 @@
 # Apple 分流清单（Quantumult X）
 # 顺序即优先级：Apple 智能 -> 大流量直连 -> Apple 服务。
-# 生成：tools/build.py（勿手改）
-# AI 来源：https://github.com/RocM301/Apple-Rule -> Apple-AI.list
-# 服务来源：https://github.com/blackmatrix7/ios_rule_script -> Apple.list
+# 手工维护：2026-12 起直接编辑本文件（原 tools/build.py 生成脚本已删除）。
+# AI 来源：https://github.com/RocM301/Apple-Rule -> Apple-AI.list + Apple AI-New（2026-11 版）
+# 服务来源：https://github.com/blackmatrix7/ios_rule_script -> Apple.list（已归档，内容仍最新）
 HOST,api-siri-prod.apple.com,🍎 Apple 智能
 HOST,apple-carry-relay.cloudflare.com,🍎 Apple 智能
 HOST,bag.itunes.apple.com,🍎 Apple 智能

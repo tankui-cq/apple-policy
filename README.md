@@ -4,8 +4,8 @@
 
 | 文件 | 内容 | 条数 |
 |---|---|---|
-| `Apple.list` | 第 1 段 Apple 智能 32 条；第 2 段大流量 29 条直连；第 3 段其余 Apple 域名 1783 条 | 1844 |
-| `Custom.list` | 自定义规则：直连例外、指定走节点、ChatGPT/Copilot 兜底 | 8 |
+| `Apple.list` | 第 1 段 Apple 智能 35 条；第 2 段大流量 29 条直连；第 3 段其余 Apple 域名 1782 条 | 1846 |
+| `Custom.list` | 自定义规则：直连例外、指定走节点、ChatGPT/Copilot 兜底、Hijacking 误伤厂商站 32 条、AWAvenue 误伤淘宝功能域名 6 条 | 46 |
 | `ClashMi/clashmi-override.yaml` | Clash Mi 自定义覆写：同一套分流的 Clash 版（订阅只管节点，规则钉在覆写里） | 23 组 / 19 规则集 / 1933 条规则 |
 
 ## 三段，顺序即优先级
@@ -74,24 +74,19 @@ python ClashMi/qx2clash.py https://cdn.jsdelivr.net/gh/tankui-cq/apple-policy@ma
 
 ## 维护
 
-```bash
-python tools/build.py                                              # 从上游拉取并重新生成
-python tools/build.py --apple 本地Apple.list --ai 本地Apple-AI.list   # 离线
-```
+**直接编辑 `Apple.list`**（2026-12 起不再用生成脚本，`tools/build.py` 已删除）。新域名按归属插入对应段，段落顺序即优先级：
 
-上游：
+- **段 1 Apple 智能**（`🍎 Apple 智能`）：Siri 后端、Apple 中继、地区判定三件套（`gs-loc*` / `configuration` / `bag.itunes`）——必须走美国，绝不能挪到别的段。
+- **段 2 大流量**（`DIRECT`）：只放**在中国有 CDN 节点**的大流量下载域名。判定依据 [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) 的 `apple.china.conf`；新增前可用国内 DoH（`dns.alidns.com/resolve`）实测解析 IP 归属确认。注意 `guzzoni` / `seed*` / `probe` / `gspe*` 在 china-list 里也有国内节点，但**必须走美国**，不能进直连段。
+- **段 3 Apple 服务**（`🍎 苹果服务`）：其余全部，默认美国。
 
-- 服务规则 ← [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的 `Apple/Apple.list`
-- AI 规则 ← [RocM301/Apple-Rule](https://github.com/RocM301/Apple-Rule) 的 `Apple-AI.list`
-- 直连清单 ← [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) 的 `apple.china.conf`（在中国有 CDN 节点的 Apple 域名）
+历史规则（原 build.py 的约束，手工编辑时同样成立）：
 
-脚本把 `DOMAIN` / `DOMAIN-SUFFIX` / `DOMAIN-KEYWORD` 转成 `HOST` / `HOST-SUFFIX` / `HOST-KEYWORD`，并去掉被前面段覆盖的条目。
-
-三个例外写在 `tools/build.py`：
-
-- `EXTRA_AI`：上游没有、但 AI 链路要用的域名（现 14 条）。其中 4 条（`apple-cloudkit.com`、`p150-acsegateway.icloud.com`、`gs-loc-cn.apple.com`、`guzzoni-apple-com.v.aaplimg.com`）来自旧配置的本地规则，不补就会掉进 `HOST-SUFFIX,apple.com` 走直连；**末尾 3 条是地区判定**（`gs-loc.apple.com`、`configuration.apple.com`、`bag.itunes.apple.com`），上游把它们放在服务段、靠「🍎 苹果服务」默认美国才生效——服务组一旦被手动切成 DIRECT，GCC 立刻返回 CN、Siri 里的 ChatGPT 消失，而且从「🍎 Apple 智能」组完全看不出来，挪进 AI 段后与服务组选态解耦（2026-11-20）。
-- `DROP_AI`：丢掉上游的 `HOST-KEYWORD,siri`，改用 `HOST-SUFFIX,siri.apple.com` 加 5 条精确域名。关键字规则在 QX 开「分流匹配优化」时可能被更具体的 `HOST-SUFFIX,apple.com` 压掉，5 个 Siri 后端会全部直连。
-- `CHINA_TRAFFIC`：大流量直连段。`guzzoni` / `seed*` / `probe` / `gspe*` 在 `apple.china.conf` 里也有国内节点，但它们必须走美国，所以不能整份照搬。
+- 上游 AI ← [RocM301/Apple-Rule](https://github.com/RocM301/Apple-Rule) 的 `Apple-AI.list`，2026-12 已合并其新版 `Apple AI-New` 4 条（`apple-carry-relay.cloudflare.com`、`probe.icloud.com`、`metrics.icloud.com`、`mask-api.fe2.apple-dns.net`）。
+- 上游服务 ← [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的 `Apple/Apple.list`（已归档，内容仍同类最新）。
+- **不要加 `HOST-KEYWORD,siri`**：QX 开「分流匹配优化」时会被更具体的 `HOST-SUFFIX,apple.com` 压掉，Siri 后端全部直连。用 `HOST-SUFFIX,siri.apple.com` 加精确域名。
+- **`apps.mzstatic.com` 不进段 1**（App Store 图标/截图，大流量，应落段 2 的 `mzstatic.com,DIRECT`）；**裸 `HOST-SUFFIX,akadns.net` 不进清单**（与微软清单同键冲突，留约 44 条精确 `HOST,xxx.akadns.net` 即可）。
+- RuleGo 的 `SoftwareUpdate` 11 条（`gg` / `gdmf` / `swdownload` / `osrecovery` 等）经阿里 DoH 实测解析到美国、无中国 CDN，**不进直连段**（2026-12 核对结论）。
 
 `tools/overlap.py` 用于统计清单间的同键重复（QuanX 文档里 Spotify 21 条 / Twitter 25 条那组数字就是它算的）。
 
